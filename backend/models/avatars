@@ -1,0 +1,18 @@
+document.getElementById('avatarForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  
+  const fileInput = document.getElementById('avatarInput');
+  const formData = new FormData();
+  formData.append('avatar', fileInput.files[0]);
+
+  const res = await fetch('/api/avatar', {
+    method: 'POST',
+    body: formData,
+    headers: {
+      Authorization: 'Bearer ' + localStorage.getItem('token')
+    }
+  });
+
+  const data = await res.json();
+  document.getElementById('avatarPreview').src = data.avatarUrl;
+});
